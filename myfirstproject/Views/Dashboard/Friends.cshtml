@@ -1,0 +1,49 @@
+﻿@model List<myfirstproject.Models.FriendModel>
+@{
+    ViewData["Title"] = "User Friends";
+    Layout = "~/Views/Shared/UserHeaderFooter.cshtml";
+
+    var sent = ViewBag.Sent as List<myfirstproject.Models.FriendModel> ?? new List<myfirstproject.Models.FriendModel>();
+    var received = ViewBag.Received as List<myfirstproject.Models.FriendModel> ?? new List<myfirstproject.Models.FriendModel>();
+}
+
+
+<div class="main-content" style="max-width: 1000px; margin: 40px auto; background-color: white; padding: 40px 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(13, 110, 253, 0.15); text-align: center; color: #004080; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <section class="table-section" style="margin-top: 30px;">
+
+        <h2 style="color: #004080; font-weight: bold; margin-bottom: 25px;">Requests You Sent</h2>
+
+        @if (sent.Any())
+        {
+            <table style="width: 100%; border-collapse: collapse; margin: 0 auto 30px auto; box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1); border-radius: 10px; overflow: hidden; background-color: #f9fbff; text-align: center;">
+                <thead style="background-color: #0073e6; color: white;">
+                    <tr>
+                        <th style="padding: 14px 18px;">Receiver Email</th>
+                        <th style="padding: 14px 18px;">Status</th>
+                        <th style="padding: 14px 18px;">Sent At</th>
+                        <th style="padding: 14px 18px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in sent)
+                    {
+                        <tr style="border-bottom: 1px solid #d9e6f5; cursor: default;">
+                            <td style="padding: 14px 18px;">@item.ReceiverEmail</td>
+                            <td style="padding: 14px 18px;">@item.Status</td>
+                            <td style="padding: 14px 18px;">@item.SentAt.ToString("dd/MM/yyyy")</td>
+                            <td style="padding: 14px 18px;">
+                                <a asp-action="DeleteFriendRequest" asp-route-id="@item.Id" style="padding: 8px 14px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; text-decoration: none; color: white; background-color: #ff4d4d; display: inline-block; transition: background-color 0.3s ease;"
+                                   onmouseover="this.style.backgroundColor='#cc0000';" onmouseout="this.style.backgroundColor='#ff4d4d';">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No requests sent.</p>
+        }
+
+    </section>
+</div>

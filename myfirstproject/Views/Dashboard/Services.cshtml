@@ -1,0 +1,103 @@
+﻿@model List<myfirstproject.Models.ServiceModel>
+
+@{
+    ViewData["Title"] = "Service";
+    Layout = "~/Views/Shared/UserHeaderFooter.cshtml";
+}
+
+<div style="max-width: 1000px; margin: 40px auto; background-color: white; padding: 40px 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(13, 110, 253, 0.15); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #004080; text-align: center;">
+
+    <header style="margin-bottom: 25px;">
+        <h1 style="color: #004080; font-weight: bold;">My Subscribed Services</h1>
+        <div style="font-size: 1rem; color: #0073e6; margin-top: 10px;">
+            <i class="fa fa-user" style="margin-right: 8px; color: #0059b3;"></i> 
+        </div>
+    </header>
+
+    <section class="table-section">
+        <h2 style="color: #004080; font-weight: bold; margin-bottom: 25px;">Active Services</h2>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            <table style="width: 100%; border-collapse: collapse; margin: 0 auto 30px auto; box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1); border-radius: 10px; overflow: hidden; background-color: #f9fbff; text-align: center;">
+                <thead style="background-color: #0073e6; color: white;">
+                    <tr>
+                        <th style="padding: 14px 18px; border-bottom: 1px solid #d9e6f5;">Service</th>
+                        <th style="padding: 14px 18px; border-bottom: 1px solid #d9e6f5;">Status</th>
+                        <th style="padding: 14px 18px; border-bottom: 1px solid #d9e6f5;">Subscribed On</th>
+                        <th style="padding: 14px 18px; border-bottom: 1px solid #d9e6f5;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        if (item.Jokes)
+                        {
+                            <tr style="border-bottom: 1px solid #d9e6f5;">
+                                <td style="padding: 14px 18px;">Joke Service</td>
+                                <td style="padding: 14px 18px;">Active</td>
+                                <td style="padding: 14px 18px;">@item.SubscribedAt.ToShortDateString()</td>
+                                <td style="padding: 14px 18px;">
+                                    <a asp-action="DeleteService" asp-route-id="@item.Id"
+                                       style="padding: 8px 14px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; text-decoration: none; color: white; background-color: #ff4d4d; display: inline-block; transition: background-color 0.3s ease;"
+                                       onmouseover="this.style.backgroundColor='#cc0000';" onmouseout="this.style.backgroundColor='#ff4d4d';">
+                                        Cancel
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                        if (item.CurrentAffairs)
+                        {
+                            <tr style="border-bottom: 1px solid #d9e6f5;">
+                                <td style="padding: 14px 18px;">Current Affairs</td>
+                                <td style="padding: 14px 18px;">Active</td>
+                                <td style="padding: 14px 18px;">@item.SubscribedAt.ToShortDateString()</td>
+                                <td style="padding: 14px 18px;">
+                                    <a asp-action="DeleteService" asp-route-id="@item.Id"
+                                       style="padding: 8px 14px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; text-decoration: none; color: white; background-color: #ff4d4d; display: inline-block; transition: background-color 0.3s ease;"
+                                       onmouseover="this.style.backgroundColor='#cc0000';" onmouseout="this.style.backgroundColor='#ff4d4d';">
+                                        Cancel
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                        if (item.SportsNews)
+                        {
+                            <tr style="border-bottom: 1px solid #d9e6f5;">
+                                <td style="padding: 14px 18px;">Sports News</td>
+                                <td style="padding: 14px 18px;">Active</td>
+                                <td style="padding: 14px 18px;">@item.SubscribedAt.ToShortDateString()</td>
+                                <td style="padding: 14px 18px;">
+                                    <a asp-action="DeleteService" asp-route-id="@item.Id"
+                                       style="padding: 8px 14px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; text-decoration: none; color: white; background-color: #ff4d4d; display: inline-block; transition: background-color 0.3s ease;"
+                                       onmouseover="this.style.backgroundColor='#cc0000';" onmouseout="this.style.backgroundColor='#ff4d4d';">
+                                        Cancel
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                        if (item.NewsAlerts)
+                        {
+                            <tr style="border-bottom: 1px solid #d9e6f5;">
+                                <td style="padding: 14px 18px;">News Alerts</td>
+                                <td style="padding: 14px 18px;">Active</td>
+                                <td style="padding: 14px 18px;">@item.SubscribedAt.ToShortDateString()</td>
+                                <td style="padding: 14px 18px;">
+                                    <a asp-action="DeleteService" asp-route-id="@item.Id"
+                                       style="padding: 8px 14px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; text-decoration: none; color: white; background-color: #ff4d4d; display: inline-block; transition: background-color 0.3s ease;"
+                                       onmouseover="this.style.backgroundColor='#cc0000';" onmouseout="this.style.backgroundColor='#ff4d4d';">
+                                        Cancel
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No services subscribed.</p>
+        }
+    </section>
+</div>

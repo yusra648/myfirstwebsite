@@ -1,0 +1,144 @@
+﻿@model List<myfirstproject.Models.ServiceModel>
+
+@{
+    ViewData["Title"] = "Manage Services";
+    Layout = "~/Views/Shared/AdminHeaderfooter.cshtml";
+}
+
+<style>
+    /* Centered main container */
+    .dashboard-container {
+        max-width: 1000px;
+        margin: 60px auto; /* Centered with top margin */
+        padding: 40px 30px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0, 0, 128, 0.15);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #003366;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: #004080;
+    }
+
+    .user-info {
+        font-size: 1.1rem;
+        color: #0073e6;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 30px;
+        font-size: 1rem;
+        box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    thead {
+        background-color: #0073e6;
+        color: white;
+    }
+
+    th, td {
+        padding: 14px 15px;
+        border-bottom: 1px solid #cce0ff;
+        text-align: center;
+    }
+
+    tbody tr:hover {
+        background-color: #cce0ff;
+    }
+
+    a.btn {
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        margin: 0 4px;
+        text-decoration: none;
+        color: white;
+        transition: background-color 0.3s ease;
+        display: inline-block;
+    }
+
+    a.btn-sm {
+        font-size: 0.85rem;
+    }
+
+    a.btn-danger {
+        background-color: #ff4d4d;
+    }
+
+        a.btn-danger:hover {
+            background-color: #cc0000;
+        }
+
+    .text-center {
+        text-align: center;
+        color: #004080;
+        font-weight: 600;
+        padding: 20px 0;
+    }
+</style>
+
+<div class="dashboard-container">
+
+    <section class="table-section">
+        <h2>All Subscriptions</h2>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Jokes</th>
+                    <th>Current Affairs</th>
+                    <th>Sports News</th>
+                    <th>News Alerts</th>
+                    <th>Cardholder</th>
+                    <th>Card Number</th>
+                    <th>Subscribed At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    int count = 1;
+                    foreach (var s in Model)
+                    {
+                        <tr>
+                            <td>@count</td>
+                            <td>@(s.Jokes ? "Yes" : "No")</td>
+                            <td>@(s.CurrentAffairs ? "Yes" : "No")</td>
+                            <td>@(s.SportsNews ? "Yes" : "No")</td>
+                            <td>@(s.NewsAlerts ? "Yes" : "No")</td>
+                            <td>@s.CardholderName</td>
+                            <td>**** **** **** @s.CardNumber.Substring(s.CardNumber.Length - 4)</td>
+                            <td>@s.SubscribedAt.ToString("g")</td>
+                            <td>
+                                <a href="@Url.Action("DeleteService", "Admin", new { id = s.Id })"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure you want to delete this subscription?');">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                        count++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="9" class="text-center">No subscriptions found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</div>

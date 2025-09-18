@@ -1,0 +1,205 @@
+﻿@model myfirstproject.Models.ServiceModel
+
+@{
+    ViewData["Title"] = "Subscribe to Services";
+    Layout = "~/Views/Shared/Header_Footer.cshtml";
+}
+
+<!-- Services Page Layout (Globfone Style with Green Theme) -->
+<div class="container-fluid service-layout-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- Left Image -->
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <img src="~/Template/img/video.jpg" alt="Service Illustration" class="img-fluid service-illustration" />
+            </div>
+
+            <!-- Center Text -->
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <h2 class="service-heading">
+                    <span>Activate</span> <span class="green-text">Your Services</span>
+                </h2>
+                <p class="service-subtext">
+                    Choose your plan and complete payment to enjoy updates and entertainment.
+                </p>
+            </div>
+
+            <!-- Right Form Box -->
+            <div class="col-md-4">
+                <div class="form-box green-form-box">
+                    <h4 class="text-center mb-4">Select Services</h4>
+
+                    @* Success Message *@
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-success">@ViewBag.Message</div>
+                    }
+
+                    @* Error Summary *@
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                {
+                                    <li>@error.ErrorMessage</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <form asp-action="Subscribe" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <!-- Services -->
+                        <div class="form-check mb-2">
+                            <input asp-for="Jokes" class="form-check-input" type="checkbox" id="service1" />
+                            <label class="form-check-label" for="service1">Daily Jokes (₹50/month)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input asp-for="CurrentAffairs" class="form-check-input" type="checkbox" id="service2" />
+                            <label class="form-check-label" for="service2">Current Affairs (₹100/month)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input asp-for="SportsNews" class="form-check-input" type="checkbox" id="service3" />
+                            <label class="form-check-label" for="service3">Sports News (₹80/month)</label>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input asp-for="NewsAlerts" class="form-check-input" type="checkbox" id="service4" />
+                            <label class="form-check-label" for="service4">News Alerts (₹120/month)</label>
+                        </div>
+
+                        <!-- Payment Details -->
+                        <h5 class="text-center mb-3">Payment Details</h5>
+                        <div class="mb-3">
+                            <label asp-for="CardholderName" class="form-label"></label>
+                            <input asp-for="CardholderName" class="form-control" placeholder="Enter name on card" />
+                            <span asp-validation-for="CardholderName" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="CardNumber" class="form-label"></label>
+                            <input asp-for="CardNumber" class="form-control" maxlength="16" placeholder="Enter 16-digit card number" />
+                            <span asp-validation-for="CardNumber" class="text-danger"></span>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ExpiryDate" class="form-label"></label>
+                                <input asp-for="ExpiryDate" class="form-control" placeholder="MM/YY" />
+                                <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CVV" class="form-label"></label>
+                                <input asp-for="CVV" class="form-control" maxlength="3" placeholder="123" />
+                                <span asp-validation-for="CVV" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-green w-100">Pay Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="about-section py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Left Side Icon + Heading -->
+            <div class="col-md-3 text-center">
+                <div class="about-icon mb-3">
+                    <i class="bi bi-info-circle-fill" style="font-size:3rem;color:#0d6efd;"></i>
+                </div>
+                <h4>About Service</h4>
+            </div>
+
+            <!-- Right Side Content -->
+            <div class="col-md-9">
+                <p>
+                    With <strong>TextGlobe</strong>, sending text messages has never been easier.
+                    Forget about expensive mobile plans and hidden charges — our service allows you to send
+                    <em>local, national, and international SMS</em> completely free. Whether you want to stay in touch with
+                    friends, family, or colleagues across the globe, our platform gives you uninterrupted,
+                    reliable, and fast communication at your fingertips.
+                </p>
+
+                <p>
+                    We focus on simplicity, speed, and user satisfaction. Our easy-to-use interface ensures
+                    that anyone, regardless of technical experience, can send a free SMS within seconds.
+                    The service is designed to save you time, money, and effort while providing a seamless
+                    communication experience. Whether it’s a quick hello or an important update,
+                    <strong>TextGlobe</strong> is your trusted platform.
+                </p>
+
+                <!-- Steps -->
+                <h5 class="mt-4">How It Works</h5>
+
+                <div class="step mb-3">
+                    <i class="bi bi-1-circle-fill text-primary me-2"></i>
+                    <strong>Step 1 - Select Country Code:</strong> Choose the recipient’s country from the list or search by name.
+                    The country code will automatically appear before the phone number field.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-2-circle-fill text-primary me-2"></i>
+                    <strong>Step 2 - Enter Recipient Number:</strong> Enter the correct mobile number, verify it, and click on “Next”.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-3-circle-fill text-primary me-2"></i>
+                    <strong>Step 3 - Write Your Message:</strong> Type your SMS (up to 140 characters). We recommend adding your
+                    name at the end so the recipient knows who it’s from. Complete the captcha check, then click “Send Text”.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-4-circle-fill text-primary me-2"></i>
+                    <strong>Step 4 - Track Delivery:</strong> Your SMS is sent instantly, and within 60 seconds you can check the
+                    delivery status directly on screen.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-5-circle-fill text-primary me-2"></i>
+                    <strong>Step 5 - Back to Start:</strong> Once your SMS is sent, you’ll see a thank you message and a “Back to Start”
+                    button to return to the homepage.
+                </div>
+
+                <!-- Closing -->
+                <p class="mt-4">
+                    That’s it! A fast, reliable, and absolutely free way to send SMS worldwide.
+                    So go ahead — save money, connect with your loved ones, and enjoy the benefits of <strong>TextGlobe</strong>.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <!-- SECTION 1: Icon Cards -->
+<section class="card-section">
+    <a href="@Url.Action("Create", "Contacts")" class="card">
+        <img src="@Url.Content("~/Template/img/call.jpg")" alt="Contacts">
+        <div class="card-label">
+            <h3>Contacts →</h3>
+            <p>Manage all your saved contacts</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Send", "Message")" class="card">
+        <img src="@Url.Content("~/Template/img/text.jpg")" alt="Messages">
+        <div class="card-label">
+            <h3>Messages →</h3>
+            <p>Free online messaging</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Index", "Friend")" class="card">
+        <img src="@Url.Content("~/Template/img/sharing.jpg")" alt="Friends">
+        <div class="card-label">
+            <h3>Friends →</h3>
+            <p>Connect and chat with friends</p>
+        </div>
+    </a>
+</section>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

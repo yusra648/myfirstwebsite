@@ -1,0 +1,87 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/Header_Footer.cshtml";
+}
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+<!-- Login Form -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="form-box">
+                <h3 class="mb-4 text-center">Login</h3>
+                <form asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Enter Your Email" required />
+                        <small class="form-text text-muted">Validation for unique email will be applied.</small>
+                    </div>
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="Enter password" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-custom w-100">Login</button>
+                </form>
+                <p class="mt-3 text-center">New user? <a href="Register.html">Register here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="about-section py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Left Side Icon + Heading -->
+            <div class="col-md-3 text-center">
+                <div class="about-icon mb-3">
+                    <i class="bi bi-box-arrow-in-right" style="font-size:3rem;color:#0d6efd;"></i>
+                </div>
+                <h4>About Login</h4>
+            </div>
+
+            <!-- Right Side Content -->
+            <div class="col-md-9">
+                <p>
+                    Logging in to <strong>TextGlobe</strong> gives you secure access to your personal messaging dashboard.
+                    Here, you can manage contacts, view message history, and send texts with ease.
+                </p>
+
+                <p>
+                    Use your registered email and password to safely access your account. If you forget your password, there is an option to reset it quickly.
+                </p>
+
+                <!-- Steps -->
+                <h5 class="mt-4">How to Login</h5>
+
+                <div class="step mb-3">
+                    <i class="bi bi-1-circle-fill text-primary me-2"></i>
+                    <strong>Step 1 - Enter Credentials:</strong> Provide your registered email address and password in the login form.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-2-circle-fill text-primary me-2"></i>
+                    <strong>Step 2 - Click Login:</strong> Hit the login button to access your account dashboard.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-3-circle-fill text-primary me-2"></i>
+                    <strong>Step 3 - Forgot Password?</strong> Use the “Forgot Password” link to recover your account if needed.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-4-circle-fill text-primary me-2"></i>
+                    <strong>Step 4 - Start Messaging:</strong> Once logged in, enjoy full access to all messaging features and services.
+                </div>
+
+                <!-- Closing -->
+                <p class="mt-4">
+                    Securely login to <strong>TextGlobe</strong> and stay connected with your contacts anytime, anywhere.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

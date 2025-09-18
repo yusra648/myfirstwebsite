@@ -1,0 +1,218 @@
+﻿@model myfirstproject.Models.ProfileModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+    Layout = "~/Views/Shared/UserHeaderFooter.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(to right, #0d6efd, #1a1a40);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 40px 15px;
+        color: #003366;
+    }
+
+    h2 {
+        text-align: center;
+        color: #003366;
+        margin-bottom: 30px;
+        font-size: 2rem;
+        font-weight: 600;
+    }
+
+    form {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        padding: 40px 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(13, 110, 253, 0.15);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            font-weight: 600;
+            color: #004080;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+    .form-control {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        font-size: 1rem;
+    }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+        }
+
+    img.profile-pic {
+        border-radius: 8px;
+        margin-top: 10px;
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        display: block;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-weight: bold;
+        font-size: 1rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        margin-right: 10px;
+    }
+
+    .btn-primary {
+        background-color: #0d6efd;
+        border: none;
+        color: white;
+    }
+
+        .btn-primary:hover {
+            background-color: #0846c5;
+        }
+
+    .btn-danger {
+        background-color: #ff4d4d;
+        border: none;
+        color: white;
+    }
+
+        .btn-danger:hover {
+            background-color: #cc0000;
+        }
+</style>
+
+<h2>Edit Your Profile</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <!-- Profile Update Form -->
+        <form asp-action="EditProfil" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Gender"></label>
+                <input asp-for="Gender" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DateOfBirth"></label>
+                <input asp-for="DateOfBirth" type="date" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MaritalStatus"></label>
+                <input asp-for="MaritalStatus" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Address"></label>
+                <input asp-for="Address" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" type="email" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Hobbies"></label>
+                <input asp-for="Hobbies" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Likes"></label>
+                <input asp-for="Likes" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Dislikes"></label>
+                <input asp-for="Dislikes" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FavoriteCuisines"></label>
+                <input asp-for="FavoriteCuisines" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Sports"></label>
+                <input asp-for="Sports" class="form-control" />
+            </div>
+
+            <!-- Profile Image Upload -->
+            <div class="form-group">
+                <label>Profile Photo</label>
+                <input type="file" name="NewPhoto" class="form-control" />
+
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="@Url.Content("~/Uploads/" + Model.Image)" alt="Profile Image" class="profile-pic" />
+                }
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Qualification"></label>
+                <input asp-for="Qualification" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="School"></label>
+                <input asp-for="School" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="College"></label>
+                <input asp-for="College" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="WorkStatus"></label>
+                <input asp-for="WorkStatus" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Organization"></label>
+                <input asp-for="Organization" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Designation"></label>
+                <input asp-for="Designation" class="form-control" />
+            </div>
+
+            <!-- Update Button -->
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </div>
+        </form>
+
+        <!-- Delete Profile Form -->
+        <form asp-action="DeleteProfile" method="post" style="margin-top:15px;">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger"
+                    onclick="return confirm('Are you sure you want to delete your profile?');">
+                Delete Profile
+            </button>
+        </form>
+    </div>
+</div>

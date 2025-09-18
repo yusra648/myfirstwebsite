@@ -1,0 +1,206 @@
+﻿@model myfirstproject._image
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/Header_Footer.cshtml";
+}
+
+<div class="container my-5">
+    <div class="form-box">
+
+        <!-- Center Text -->
+        <div class="custom-center text-center">
+            <h2 class="profile-heading">
+                <span>Edit</span> <span class="profile-text"> Your Profile</span>
+            </h2>
+            <p class="service-subtext">
+                Edit Your Profile With Your Own Like and Dislike.
+            </p>
+        </div>
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <!-- Personal Details -->
+    <h5 class="section-title">Personal Details</h5>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Name" class="form-label">Full Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Enter your name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Gender" class="form-label">Gender</label>
+            <select asp-for="Gender" class="form-control">
+                <option value="">-- Select Gender --</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+            <input asp-for="DateOfBirth" class="form-control" type="date" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="MaritalStatus" class="form-label">Marital Status</label>
+            <select asp-for="MaritalStatus" class="form-control">
+                <option value="">-- Select Status --</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Other</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label">Address</label>
+        <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email Address</label>
+        <input asp-for="Email" class="form-control" placeholder="Enter email" />
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="Hobbies" class="form-label">Hobbies</label>
+            <input asp-for="Hobbies" class="form-control" />
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label asp-for="Likes" class="form-label">Likes</label>
+            <input asp-for="Likes" class="form-control" />
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label asp-for="Dislikes" class="form-label">Dislikes</label>
+            <input asp-for="Dislikes" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FavoriteCuisines" class="form-label">Favorite Cuisines</label>
+        <input asp-for="FavoriteCuisines" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Sports" class="form-label">Sports</label>
+        <input asp-for="Sports" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Photo" class="form-label">Profile Photo</label>
+        <input asp-for="Photo" type="file" class="form-control" />
+        <span asp-validation-for="Photo" class="text-danger"></span>
+    </div>
+
+    <!-- Professional Details -->
+    <h5 class="section-title mt-4">Professional Details</h5>
+
+    <div class="mb-3">
+        <label asp-for="Qualification" class="form-label">Qualification</label>
+        <input asp-for="Qualification" class="form-control" />
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="School" class="form-label">School</label>
+            <input asp-for="School" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="College" class="form-label">College</label>
+            <input asp-for="College" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="WorkStatus" class="form-label">Work Status</label>
+        <select asp-for="WorkStatus" class="form-control">
+            <option value="">-- Select Work Status --</option>
+            <option>Employed</option>
+            <option>Not Employed</option>
+            <option>Student</option>
+        </select>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Organization" class="form-label">Organization</label>
+            <input asp-for="Organization" class="form-control" placeholder="If employed" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Designation" class="form-label">Designation</label>
+            <input asp-for="Designation" class="form-control" />
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-green w-100">Save Profile</button>
+</form>
+
+    </div>
+</div>
+
+<section class="about-section py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Left Side Icon + Heading -->
+            <div class="col-md-3 text-center">
+                <div class="about-icon mb-3">
+                    <i class="bi bi-person-circle" style="font-size:3rem;color:#0d6efd;"></i>
+                </div>
+                <h4>About Profile</h4>
+            </div>
+
+            <!-- Right Side Content -->
+            <div class="col-md-9">
+                <p>
+                    Your <strong>Profile</strong> on <strong>TextGlobe</strong> is your identity on the platform.
+                    It contains your personal and professional details that help other users recognize and connect with you.
+                    Keeping your profile updated also ensures that your friend requests are trusted and verified.
+                </p>
+
+                <p>
+                    You can add your name, gender, date of birth, address, hobbies, and other preferences to personalize your experience.
+                    In the professional section, you can include your qualifications, college, work status, and even upload a profile photo.
+                </p>
+
+                <!-- Steps -->
+                <h5 class="mt-4">How to Manage Your Profile</h5>
+
+                <div class="step mb-3">
+                    <i class="bi bi-1-circle-fill text-primary me-2"></i>
+                    <strong>Step 1 - Personal Info:</strong> Fill in your name, email, DOB, hobbies, address, and upload your profile picture.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-2-circle-fill text-primary me-2"></i>
+                    <strong>Step 2 - Professional Info:</strong> Add your education background, work status, and current organization (if applicable).
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-3-circle-fill text-primary me-2"></i>
+                    <strong>Step 3 - Save & Update:</strong> Once filled, click on “Save” or “Update” to apply changes. You can edit anytime later.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-4-circle-fill text-primary me-2"></i>
+                    <strong>Step 4 - Privacy:</strong> Your details are stored securely and only visible to approved friends or system admins.
+                </div>
+
+                <!-- Closing -->
+                <p class="mt-4">
+                    Your profile is the first impression others have of you on <strong>TextGlobe</strong>.
+                    Keep it real, keep it updated, and enjoy smooth communication across the platform.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

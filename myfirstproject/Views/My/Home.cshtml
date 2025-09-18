@@ -1,0 +1,145 @@
+﻿@model IEnumerable<myfirstproject.Models.MyModel>
+
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/Header_Footer.cshtml";
+    var isLoggedIn = !string.IsNullOrEmpty(Context.Session.GetString("IsLoggedIn")) && Context.Session.GetString("IsLoggedIn") == "true";
+}
+
+<!-- Hero Text -->
+<div class="hero-text">
+    <h1>Send Free SMS to Anyone, Anywhere!</h1>
+    <p>Instant, reliable, and free text messaging to mobile numbers worldwide.</p>
+</div>
+
+<!-- SECTION 1: Icon Cards -->
+<section class="card-section">
+    <a href="@Url.Action(isLoggedIn ? "Create" : "Login", isLoggedIn ? "Contacts" : "User")" class="card">
+        <img src="@Url.Content("~/Template/img/call.jpg")" alt="Contacts">
+        <div class="card-label">
+            <h3>Contacts →</h3>
+            <p>Manage all your saved contacts</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action(isLoggedIn ? "Send" : "Login", isLoggedIn ? "Message" : "User")" class="card">
+        <img src="@Url.Content("~/Template/img/text.jpg")" alt="Messages">
+        <div class="card-label">
+            <h3>Messages →</h3>
+            <p>Free online messaging</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action(isLoggedIn ? "Index" : "Login", isLoggedIn ? "Friend" : "User")" class="card">
+        <img src="@Url.Content("~/Template/img/sharing.jpg")" alt="Friends">
+        <div class="card-label">
+            <h3>Friends →</h3>
+            <p>Connect and chat with friends</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action(isLoggedIn ? "Subscribe" : "Login", isLoggedIn ? "Services" : "User")" class="card">
+        <img src="@Url.Content("~/Template/img/video.jpg")" alt="Services">
+        <div class="card-label">
+            <h3>Services →</h3>
+            <p>Access all TextGlobe services</p>
+        </div>
+    </a>
+</section>
+
+
+
+<!-- Container Content (unchanged) -->
+<div class="container" style="padding: 60px 80px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #111;">
+    <div class="row row-cols-2" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+        <div class="col">
+            Welcome to <br>TextGlobe
+            <br>
+            <img src="@Url.Content("~/Template/img/circles.png")" alt="" style="margin-top: 15px;">
+        </div>
+        <div class="col">
+            The idea behind <strong>TextGlobe</strong> is to deliver fast and free messaging services to users around the world. At <strong>TextGlobe</strong>, we believe communication should be simple, accessible, and secure for everyone.
+            <br><br>
+            <strong>TextGlobe Web</strong> allows users to register and send free SMS messages, manage contacts, connect with friends, and even activate premium services like jokes, news, and sports updates — all from one easy-to-use platform.
+            <br><br>
+            Expect to have access and receive the messages in real time. There won’t be any form of delay in receiving your messages. You can always count on our virtual numbers to deliver within seconds when the verification or activation
+            <br><br>
+            code has been sent. Just refresh the page and voila! You will have the message right in front of you. No need to wait longer than necessary to retrieve the message. You can trust <strong>TextGlobe</strong> with delivering on our promise of helping you receive SMS online free.
+            <br><br>
+            Unlike before, many companies and websites are always requesting for your phone numbers before registering, verifying or activating your accounts. Providing your phone numbers can be exposing you to so many risk. We live in a world where no information is private.
+            <br><br>
+            Rather than exposing yourself to breach of privacy by providing your phone numbers online utilize our platform is keeping your secrets ‘secret’. <strong>TextGlobe</strong> do not retain the messages longer than 24 hours. We will also not request for any personal data in receiving messages on your behalf.
+        </div>
+    </div>
+</div>
+
+<!-- App Section -->
+<section class="app-section">
+    <div class="content">
+        <h3 style="color: #007bff;">Fast • Free • Anywhere</h3>
+        <h1>Text<span>Globe</span></h1>
+        <p>
+            Say goodbye to costly SMS services. <strong>TextGlobe</strong> lets you send free text messages to anyone, anywhere in the world — even if they don't have our app.
+            Connect with friends, manage contacts, and unlock premium features like daily jokes, news alerts, and more. All in one clean, user-friendly interface.
+        </p>
+        <p class="small-text">
+            *Works seamlessly on all mobile devices and browsers.
+        </p> 
+        <!-- Buttons -->
+        <div class="buttons" style="margin-top: 20px;">
+            <a href="@Url.Action(isLoggedIn ? "Send" : "Login", isLoggedIn ? "Message" : "User")" class="btn btn-primary me-2">Send Message</a>
+            <a href="@Url.Action(isLoggedIn ? "Create" : "Login", isLoggedIn ? "Contacts" : "User")" class="btn btn-primary">Contact Us</a>
+        </div>
+    </div>
+    <div class="image-container">
+        <a href="@Url.Action("Features", "Home")">
+            <img src="@Url.Content("~/Template/img/img6.jpg")" alt="TextGlobe Messaging Features">
+        </a>
+    </div>
+</section>
+
+<!-- Testimonial Section (unchanged, open for all users) -->
+<section class="testimonial-section">
+    <div class="testimonial-left">
+        <p class="subtitle">What is TextGlobe?</p>
+        <h2>What TextGlobe users think about our free solution?</h2>
+    </div>
+
+    <div class="testimonial-right">
+        @foreach (var t in Model)
+        {
+            <div class="testimonial">
+                <div class="text">
+                    <h3>@t.Name</h3>
+                    <p class="location">@t.Country</p>
+                    <p>@t.Message</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Testimonial Form (unchanged, open for all users) -->
+<section class="testimonial-form" style="padding:40px 80px; background:#fff; display:flex; justify-content:center;">
+    <div style="width:100%; max-width:550px;">
+        <h3 style="text-align:center;">Submit your testimonial</h3>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-success">@TempData["Message"]</div>
+        }
+
+        <form asp-action="SubmitTestimonial" method="post">
+            @Html.AntiForgeryToken()
+
+            <input type="text" name="Name" placeholder="Your Name" required class="form-control mb-3" />
+            <input type="text" name="Country" placeholder="Your Country" required class="form-control mb-3" />
+<textarea name="Message" rows="4" placeholder="Your message..." required class="form-control mb-3"></textarea>
+
+
+            <button type="submit" class="btn btn-dark w-100">Send Testimonial</button>
+        </form>
+    </div>
+</section>

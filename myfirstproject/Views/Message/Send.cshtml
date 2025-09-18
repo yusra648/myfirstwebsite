@@ -1,0 +1,204 @@
+﻿@model List<myfirstproject.Models.MessageModel>
+@{
+    ViewData["Title"] = "Send Message";
+    Layout = "~/Views/Shared/Header_Footer.cshtml";
+}
+
+@if (TempData["FriendSuccess"] != null)
+{
+    <div class="alert alert-success">@TempData["FriendSuccess"]</div>
+}
+@if (TempData["NonFriendSuccess"] != null)
+{
+    <div class="alert alert-success">@TempData["NonFriendSuccess"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="container-fluid message-layout-section py-5">
+    <div class="container">
+        <div class="row align-items-center justify-content-between">
+
+            <!-- Left Image -->
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <img src="@Url.Content("~/Template/img/text.jpg")" alt="Send Message" class="message-illustration img-fluid" />
+            </div>
+
+            <!-- Center Text -->
+            <div class="col-md-4 text-center">
+                <h2 class="message-heading">
+                    <span>Free</span> <span class="orange-text">text online</span>
+                </h2>
+                <p class="message-subtext">
+                    Send messages to your friends or anyone without worrying about limits. Reach out globally in seconds.
+                </p>
+            </div>
+
+            <!-- Right Form Box -->
+            <div class="col-md-4">
+                <div class="form-box message-form-box">
+                    <h4 class="text-center mb-4">Send Message</h4>
+
+                    <!-- Friends Form -->
+                    <h6 class="message-section-title">To Friends (Unlimited)</h6>
+                    <form asp-action="SendToFriend" asp-controller="Message" method="post" class="mb-4">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label" for="friendEmail">Select Friend (Email)</label>
+                            <select class="form-control" id="friendEmail" name="friendEmail" required>
+                                <option value="">-- Choose Friend --</option>
+                                @{
+                                    var friendList = ViewBag.Friends as List<string> ?? new List<string>();
+                                }
+                                @foreach (var email in friendList)
+                                {
+                                    <option value="@email">@email</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="friendMessage">Message</label>
+                            <textarea class="form-control" id="friendMessage" name="friendMessage" rows="2" maxlength="120" placeholder="Type your message (max 120 chars)" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-message w-100">Send</button>
+                    </form>
+
+                    <!-- Non-Friends Form -->
+                    <h6 class="message-section-title">To Non-Friends (5/day)</h6>
+                    <form asp-action="SendToNonFriend" asp-controller="Message" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label" for="nonFriendEmail">Non-Friend Email</label>
+                            <input type="email" class="form-control" id="nonFriendEmail" name="nonFriendEmail" placeholder="Enter email address" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="nonFriendMessage">Message</label>
+                            <textarea class="form-control" id="nonFriendMessage" name="nonFriendMessage" rows="2" maxlength="120" placeholder="Type your message (max 120 chars)" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-message w-100">Send</button>
+                        <p class="text-muted small mt-2">*Limit: 5 messages/day to the same email</p>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<section class="about-section py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Left Side Icon + Heading -->
+            <div class="col-md-3 text-center">
+                <div class="about-icon mb-3">
+                    <i class="bi bi-chat-left-text-fill" style="font-size:3rem;color:#0d6efd;"></i>
+                </div>
+                <h4>About Messages</h4>
+            </div>
+
+            <!-- Right Side Content -->
+            <div class="col-md-9">
+                <p>
+                    The <strong>Messages</strong> section is the heart of <strong>TextGlobe</strong>. It allows users to send free SMS to both friends and non-friends.
+                    Our platform makes communication simple, quick, and cost-free — giving you the freedom to send messages across the globe.
+                </p>
+
+                <p>
+                    Messages sent to <em>friends</em> are <strong>unlimited</strong>, while messages sent to <em>non-friends</em> are limited to <strong>5 per day</strong>.
+                    Each message is restricted to <strong>120 characters</strong> to ensure quick delivery and efficient use of resources.
+                </p>
+
+                <!-- Steps -->
+                <h5 class="mt-4">How to Use the Messaging Feature</h5>
+
+                <div class="step mb-3">
+                    <i class="bi bi-1-circle-fill text-primary me-2"></i>
+                    <strong>Step 1 - Choose Recipient:</strong> Select a friend from the list or enter a mobile number for non-friends.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-2-circle-fill text-primary me-2"></i>
+                    <strong>Step 2 - Type Your Message:</strong> Write your message in the text area (up to 120 characters).
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-3-circle-fill text-primary me-2"></i>
+                    <strong>Step 3 - Hit Send:</strong> Click the “Send Message” button and wait for confirmation.
+                    Delivery status updates shortly after.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-4-circle-fill text-primary me-2"></i>
+                    <strong>Step 4 - Track Message:</strong> View recent messages in the message history table and check remaining daily limits.
+                </div>
+
+                <!-- Closing -->
+                <p class="mt-4">
+                    Whether you’re reaching out to family or sending reminders to your contacts,
+                    the <strong>Messages</strong> page gives you a reliable, fast, and <strong>free messaging experience</strong>.
+                    Start texting today — all it takes is a few clicks.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card-section">
+    <a href="@Url.Action("Create", "Contacts")" class="card">
+        <img src="@Url.Content("~/Template/img/call.jpg")" alt="Contacts">
+        <div class="card-label">
+            <h3>Contacts →</h3>
+            <p>Manage all your saved contacts</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Index", "Friend")" class="card">
+        <img src="@Url.Content("~/Template/img/sharing.jpg")" alt="Friends">
+        <div class="card-label">
+            <h3>Friends →</h3>
+            <p>Connect and chat with friends</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Subscribe", "Services")" class="card">
+        <img src="@Url.Content("~/Template/img/video.jpg")" alt="Services">
+        <div class="card-label">
+            <h3>Services →</h3>
+            <p>Access all TextGlobe services</p>
+        </div>
+    </a>
+</section>
+
+
+<section class="countries-section py-5">
+    <div class="container text-center">
+        <h2 class="section-heading">Countries We Serve</h2>
+        <p class="section-subtext">Connecting people across the globe.</p>
+
+        <div class="flags-container d-flex flex-wrap justify-content-center gap-4 mt-4">
+            <div class="flag-box">
+                <img src="https://flagcdn.com/w40/us.png" alt="USA" class="flag-img">
+                <p>United States</p>
+            </div>
+            <div class="flag-box">
+                <img src="https://flagcdn.com/w40/in.png" alt="India" class="flag-img">
+                <p>India</p>
+            </div>
+            <div class="flag-box">
+                <img src="https://flagcdn.com/w40/gb.png" alt="United Kingdom" class="flag-img">
+                <p>United Kingdom</p>
+            </div>
+            <div class="flag-box">
+                <img src="https://flagcdn.com/w40/ca.png" alt="Canada" class="flag-img">
+                <p>Canada</p>
+            </div>
+            <div class="flag-box">
+                <img src="https://flagcdn.com/w40/au.png" alt="Australia" class="flag-img">
+                <p>Australia</p>
+            </div>
+            <!-- Add more flags as needed -->
+        </div>
+    </div>
+</section>

@@ -1,0 +1,96 @@
+﻿@model myfirstproject.Models.UserModel
+
+@{
+    ViewData["Title"] = "ViewUser";
+    Layout = "~/Views/Shared/AdminHeaderfooter.cshtml";
+}
+
+<style>
+    /* Centered container */
+    .dashboard-container {
+        max-width: 700px;
+        margin: 60px auto; /* centered vertically with spacing */
+        padding: 40px 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 128, 0.15);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #003366;
+        text-align: center;
+    }
+
+    h1 {
+        color: #004080;
+        margin-bottom: 25px;
+        font-size: 2rem;
+    }
+
+    dl.row {
+        font-size: 1rem;
+        text-align: left;
+        margin: 0 auto;
+    }
+
+    dt.col-sm-2 {
+        font-weight: 600;
+        color: #0073e6;
+        padding-bottom: 8px;
+    }
+
+    dd.col-sm-10 {
+        margin-left: 0;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #cce0ff;
+        color: #003366;
+    }
+
+    .action-links {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+        .action-links a {
+            display: inline-block;
+            margin: 0 12px;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+    .back-btn {
+        background-color: #3399ff;
+    }
+
+        .back-btn:hover {
+            background-color: #007acc;
+        }
+</style>
+
+<div class="dashboard-container">
+    <h1>View User</h1>
+
+    <dl class="row">
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Username)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Username)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Password)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Password)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Email)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Email)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.MobileNumber)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.MobileNumber)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.VerificationCode)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.VerificationCode)</dd>
+    </dl>
+
+    <div class="action-links">
+        <a asp-action="Dashboard" class="back-btn">Back to List</a>
+    </div>
+</div>

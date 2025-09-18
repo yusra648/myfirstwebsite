@@ -1,0 +1,136 @@
+﻿@{
+    var isLoggedIn = Context.Session.GetString("IsLoggedIn") == "true";
+    var username = Context.Session.GetString("Username");
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Panel</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="~/AdminAssets/css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        /* --- Sidebar Styling --- */
+        .sidebar {
+            width: 220px;
+            background-color: #0d6efd;
+            padding: 20px;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+            .sidebar .logo {
+                font-size: 24px;
+                font-weight: bold;
+                margin-bottom: 30px;
+                color: white;
+            }
+
+                .sidebar .logo span {
+                    color: orange;
+                }
+
+            .sidebar .menu {
+                list-style: none;
+                padding: 0;
+            }
+
+                .sidebar .menu li {
+                    margin-bottom: 16px;
+                }
+
+                    .sidebar .menu li a {
+                        color: white;
+                        text-decoration: none;
+                        font-size: 16px;
+                        display: flex;
+                        align-items: center;
+                        padding: 8px 12px;
+                        border-radius: 6px;
+                        transition: background-color 0.3s;
+                    }
+
+                        .sidebar .menu li a:hover {
+                            background-color: rgba(255,255,255,0.1);
+                        }
+
+                        .sidebar .menu li a i {
+                            margin-right: 10px;
+                        }
+
+        /* --- Main Content Styling --- */
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+            background: linear-gradient(to right, #f0f8ff, #ffffff);
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+            header h1 {
+                font-size: 24px;
+                font-weight: bold;
+                color: #003366;
+            }
+
+        .user-info {
+            font-size: 16px;
+            color: #003366;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+            .user-info i {
+                color: #007bff;
+            }
+    </style>
+</head>
+<body class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">Admin<span>Panel</span></h2>
+        <ul class="menu">
+            <li><a asp-controller="Admin" asp-action="Dashboard"><i class="fa fa-home"></i> Dashboard</a></li>
+            <li><a asp-controller="Admin" asp-action="ManageUsers"><i class="fa fa-users"></i> Manage Users</a></li>
+            <li><a asp-controller="Admin" asp-action="Users"><i class="fa fa-user-circle"></i> Manage Profiles</a></li>
+            <li><a asp-controller="Admin" asp-action="ManageMessages"><i class="fa fa-envelope"></i> Manage Messages</a></li>
+            <li><a asp-controller="Admin" asp-action="ManageServices"><i class="fa fa-cogs"></i> Manage Services</a></li>
+            <li><a asp-controller="Admin" asp-action="FriendRequests"><i class="fa fa-user-check"></i> Friend Requests</a></li>
+            <li><a asp-controller="Admin" asp-action="ManageContacts"><i class="fa fa-address-book"></i> Manage Contacts</a></li>
+            <li><a href="@Url.Action("Logout", "Admin")"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header>
+            <h1>@ViewData["Title"]</h1>
+            <div class="user-info">
+                <i class="fa fa-user-shield"></i> Welcome, @(!string.IsNullOrEmpty(username) ? username : "Admin")!
+            </div>
+        </header>
+
+        @RenderBody()
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/AdminAssets/js/script.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

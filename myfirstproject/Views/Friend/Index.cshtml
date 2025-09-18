@@ -1,0 +1,174 @@
+﻿@model List<myfirstproject.Models.FriendModel>
+@{
+    ViewData["Title"] = "Friends";
+    Layout = "~/Views/Shared/Header_Footer.cshtml";
+    var userEmail = ViewBag.UserEmail as string;
+}
+
+<section class="friends-layout-section py-5">
+    <div class="container">
+        <div class="row align-items-center mb-5">
+
+            <!-- Left: Image -->
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <img src="~/Template/img/sharing.jpg" alt="Friends" class="img-fluid friends-illustration">
+            </div>
+
+            <!-- Middle: Description -->
+            <div class="col-md-4 text-center">
+                <h2 class="friends-heading">
+                    <span>Manage</span> <span class="purple-text">Your Friends</span>
+                </h2>
+                <p class="friends-subtext">
+                    Add, accept or remove your friends in one place. Build your social circle with ease.
+                </p>
+            </div>
+
+            <!-- Right: Send Request Form -->
+            <div class="col-md-4">
+                <div class="friends-form-box shadow-sm p-4 rounded">
+                    <h4 class="text-center mb-3">Send Friend Request</h4>
+
+                    <!-- Success / Error -->
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["Success"]</div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger">@TempData["Error"]</div>
+                    }
+
+                    <form asp-action="SendRequest" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <input type="email" name="receiverEmail" class="form-control"
+                                   placeholder="Enter friend's email" required
+                                   oninvalid="this.setCustomValidity('Please enter a valid email')"
+                                   oninput="setCustomValidity('')" />
+                        </div>
+                        <button type="submit" class="btn btn-custom-purple w-100">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+       
+    </div>
+</section>
+
+
+
+<section class="about-section py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Left Side Icon + Heading -->
+            <div class="col-md-3 text-center">
+                <div class="about-icon mb-3">
+                    <i class="bi bi-people-fill" style="font-size:3rem;color:#0d6efd;"></i>
+                </div>
+                <h4>About Friends</h4>
+            </div>
+
+            <!-- Right Side Content -->
+            <div class="col-md-9">
+                <p>
+                    In <strong>TextGlobe</strong>, your friends are more than just contacts — they are your instant and unlimited message network.
+                    Once a user accepts your friend request, you can send them <em>unlimited free SMS</em> without any restrictions.
+                </p>
+
+                <p>
+                    Our platform encourages social connectivity by offering a complete friend system. You can view your current friends,
+                    send or accept friend requests, and manage your friend list easily. No need to remember numbers — once someone is added to your friend list,
+                    their details are just a click away.
+                </p>
+
+                <!-- Steps -->
+                <h5 class="mt-4">How the Friends Feature Works</h5>
+
+                <div class="step mb-3">
+                    <i class="bi bi-1-circle-fill text-primary me-2"></i>
+                    <strong>Step 1 - Send Request:</strong> Go to "Send Request", enter the user’s email, and send them a friend request.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-2-circle-fill text-primary me-2"></i>
+                    <strong>Step 2 - Accept Request:</strong> Once the user accepts your request, they are added to your friend list.
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-3-circle-fill text-primary me-2"></i>
+                    <strong>Step 3 - Start Messaging:</strong> You can now send unlimited messages to this friend, completely free!
+                </div>
+
+                <div class="step mb-3">
+                    <i class="bi bi-4-circle-fill text-primary me-2"></i>
+                    <strong>Step 4 - Manage Friends:</strong> View, search, or remove any friend from your list. It’s fully under your control.
+                </div>
+
+                <!-- Closing -->
+                <p class="mt-4">
+                    The <strong>Friends</strong> system makes texting easier, faster, and more personal. Build your trusted circle,
+                    stay in touch daily, and experience free, unlimited communication through <strong>TextGlobe</strong>.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card-section">
+    <a href="@Url.Action("Create", "Contacts")" class="card">
+        <img src="@Url.Content("~/Template/img/call.jpg")" alt="Contacts">
+        <div class="card-label">
+            <h3>Contacts →</h3>
+            <p>Manage all your saved contacts</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Send", "Message")" class="card">
+        <img src="@Url.Content("~/Template/img/text.jpg")" alt="Messages">
+        <div class="card-label">
+            <h3>Messages →</h3>
+            <p>Free online messaging</p>
+        </div>
+    </a>
+
+    <a href="@Url.Action("Subscribe", "Services")" class="card">
+        <img src="@Url.Content("~/Template/img/video.jpg")" alt="Services">
+        <div class="card-label">
+            <h3>Services →</h3>
+            <p>Access all TextGlobe services</p>
+        </div>
+    </a>
+</section>
+
+
+<section class="countries-section py-5">
+    <div class="container text-center">
+        <h2 class="section-heading">Countries We Serve</h2>
+        <p class="section-subtext">Connecting people across the globe.</p>
+
+        <div class="flags-container d-flex flex-wrap justify-content-center gap-4 mt-4">
+            <div class="flag-box">
+                <img src="https://flagcdn.com/w40/us.png" alt="USA" class="flag-img">
+                <p>United States</p>
+            </div>
+            <div class="flag-box">
+                <img src="https://flagcdn.com/w40/in.png" alt="India" class="flag-img">
+                <p>India</p>
+            </div>
+            <div class="flag-box">
+                <img src="https://flagcdn.com/w40/gb.png" alt="United Kingdom" class="flag-img">
+                <p>United Kingdom</p>
+            </div>
+            <div class="flag-box">
+                <img src="https://flagcdn.com/w40/ca.png" alt="Canada" class="flag-img">
+                <p>Canada</p>
+            </div>
+            <div class="flag-box">
+                <img src="https://flagcdn.com/w40/au.png" alt="Australia" class="flag-img">
+                <p>Australia</p>
+            </div>
+            <!-- Add more flags as needed -->
+        </div>
+    </div>
+</section>

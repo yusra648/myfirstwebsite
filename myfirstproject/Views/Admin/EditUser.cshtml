@@ -1,0 +1,144 @@
+﻿@model myfirstproject.Models.UserModel
+
+@{
+    ViewData["Title"] = "EditUser";
+    Layout = "~/Views/Shared/AdminHeaderfooter.cshtml";
+}
+
+<style>
+    .main-content {
+        max-width: 600px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 128, 0.15);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #003366;
+        text-align: center;
+    }
+
+    h1 {
+        color: #004080;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    h4 {
+        color: #0073e6;
+        margin-bottom: 20px;
+    }
+
+    form {
+        text-align: left;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        font-weight: 600;
+        color: #004080;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    input.form-control {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1.5px solid #0073e6;
+        border-radius: 8px;
+        font-size: 1rem;
+        color: #003366;
+        transition: border-color 0.3s ease;
+    }
+
+        input.form-control:focus {
+            border-color: #004080;
+            outline: none;
+            box-shadow: 0 0 6px rgba(0, 115, 230, 0.6);
+        }
+
+    .text-danger {
+        color: #cc0000;
+        font-size: 0.9rem;
+        margin-top: 4px;
+        display: block;
+    }
+
+    input[type="submit"].btn-primary {
+        background-color: #0073e6;
+        border: none;
+        color: white;
+        padding: 10px 22px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        display: block;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+        input[type="submit"].btn-primary:hover {
+            background-color: #004080;
+        }
+
+    a.back-link {
+        display: inline-block;
+        margin-top: 30px;
+        color: #0073e6;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+        a.back-link:hover {
+            color: #004080;
+        }
+</style>
+
+<div class="main-content">
+    <h1>Edit User</h1>
+    <h4>User Details</h4>
+    <hr />
+    <form asp-action="EditUser">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="UserId" />
+
+        <div class="form-group">
+            <label asp-for="Username"></label>
+            <input asp-for="Username" class="form-control" />
+            <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MobileNumber"></label>
+            <input asp-for="MobileNumber" class="form-control" />
+            <span asp-validation-for="MobileNumber" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="VerificationCode"></label>
+            <input asp-for="VerificationCode" class="form-control" />
+            <span asp-validation-for="VerificationCode" class="text-danger"></span>
+        </div>
+
+        <input type="submit" value="Save" class="btn-primary" />
+    </form>
+
+    <a asp-action="Index" class="back-link">← Back to List</a>
+</div>

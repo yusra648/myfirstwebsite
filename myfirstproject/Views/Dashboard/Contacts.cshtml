@@ -1,0 +1,49 @@
+﻿@model List<myfirstproject.Models.ContactModel>
+
+@{
+    ViewData["Title"] = "User Contacts";
+    Layout = "~/Views/Shared/UserHeaderFooter.cshtml";
+}
+
+<div style="max-width: 1000px; margin: 40px auto; background-color: white; padding: 40px 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(13, 110, 253, 0.15); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #004080; text-align: center;">
+
+    <section class="table-section" style="margin-top: 30px;">
+        <h2 style="color: #004080; font-weight: bold; margin-bottom: 25px;">My Contacts</h2>
+
+        @if (Model == null || Model.Count == 0)
+        {
+            <p>No contacts found.</p>
+        }
+        else
+        {
+            <table style="width: 100%; border-collapse: collapse; margin: 0 auto 30px auto; box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1); border-radius: 10px; overflow: hidden; background-color: #f9fbff; text-align: center;">
+                <thead style="background-color: #0073e6; color: white;">
+                    <tr>
+                        <th style="padding: 14px 18px; border-bottom: 1px solid #d9e6f5;">Name</th>
+                        <th style="padding: 14px 18px; border-bottom: 1px solid #d9e6f5;">Mobile</th>
+                        <th style="padding: 14px 18px; border-bottom: 1px solid #d9e6f5;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var contact in Model)
+                    {
+                        <tr style="border-bottom: 1px solid #d9e6f5;">
+                            <td style="padding: 14px 18px;">@contact.Name</td>
+
+                            <td style="padding: 14px 18px;">@contact.MobileNumber</td>
+
+                            <td style="padding: 14px 18px;">
+                                <a asp-action="DeleteContact" asp-route-id="@contact.ContactId"
+                                   style="padding: 8px 14px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; text-decoration: none; color: white; background-color: #ff4d4d; display: inline-block; transition: background-color 0.3s ease;"
+                                   onmouseover="this.style.backgroundColor='#cc0000';" onmouseout="this.style.backgroundColor='#ff4d4d';">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+    </section>
+</div>

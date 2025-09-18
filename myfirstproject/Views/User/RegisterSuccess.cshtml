@@ -1,0 +1,10 @@
+﻿@{
+    ViewData["Title"] = "Registration Success";
+    Layout = "~/Views/Shared/Header_Footer.cshtml";
+}
+
+<div class="text-center mt-5">
+    <h2>Registration Successful!</h2>
+    <p>Your account has been created successfully.</p>
+    <a href="@Url.Action("Login", "User")" class="btn btn-success">Login Now</a>
+</div>

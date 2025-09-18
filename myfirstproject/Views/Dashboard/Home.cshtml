@@ -1,0 +1,252 @@
+﻿@model IEnumerable<myfirstproject.Models.MyModel>
+
+@{
+    ViewData["Title"] = "User Dashboard";
+    Layout = "~/Views/Shared/UserHeaderFooter.cshtml";
+    var profile = ViewBag.Profile as myfirstproject.Models.ProfileModel;
+    var user = ViewBag.User as myfirstproject.Models.UserModel; 
+}
+
+<style>
+    .dashboard-container {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+
+    /* Profile Details Section */
+    .profile-details {
+        background: #f9f9f9;
+        padding: 30px;
+        margin-bottom: 30px;
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+        .profile-details img {
+            display: block;
+            margin: 0 auto 20px auto;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+    .profile-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px 40px;
+        text-align: left;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+        .profile-info p {
+            margin: 0;
+            font-size: 15px;
+            color: #374151;
+        }
+
+        .profile-info strong {
+            color: #1e3a8a;
+        }
+
+    /* Account Card Section */
+    .account-card {
+        background: #eef2ff;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        text-align: left;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+
+        .account-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+    .account-info p {
+        margin: 8px 0;
+        font-size: 15px;
+        color: #1f2937;
+    }
+
+    .account-info strong {
+        color: #2563eb;
+    }
+
+    /* Testimonials Section */
+    .testimonials-section table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 1rem;
+        box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .testimonials-section thead {
+        background-color: #0073e6;
+        color: white;
+    }
+
+    .testimonials-section th,
+    .testimonials-section td {
+        padding: 14px 15px;
+        border-bottom: 1px solid #cce0ff;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .testimonials-section tbody tr:hover {
+        background-color: #cce0ff;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+    }
+
+    .bg-success {
+        background: #22c55e;
+        color: white;
+    }
+
+    .bg-warning {
+        background: #facc15;
+        color: #111827;
+    }
+
+    .btn {
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 500;
+        transition: 0.3s ease-in-out;
+        cursor: pointer;
+        border: none;
+    }
+
+    .btn-danger {
+        background: #dc2626;
+        color: white;
+    }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+    .text-center {
+        text-align: center;
+        color: #004080;
+        font-weight: 600;
+        padding: 20px 0;
+    }
+</style>
+
+<div class="dashboard-container">
+
+    <!-- User Profile Details -->
+    <section class="profile-details">
+        @if (profile != null)
+        {
+            <img src="~/Uploads/@profile.Image" alt="Profile Photo" />
+            <div class="profile-info">
+                <p><strong>Name:</strong> @profile.Name</p>
+                <p><strong>Gender:</strong> @profile.Gender</p>
+                <p><strong>Date of Birth:</strong> @profile.DateOfBirth?.ToString("dd MMM yyyy")</p>
+                <p><strong>Email:</strong> @profile.Email</p>
+                <p><strong>Address:</strong> @profile.Address</p>
+                <p><strong>Hobbies:</strong> @profile.Hobbies</p>
+                <p><strong>Likes:</strong> @profile.Likes</p>
+                <p><strong>Dislikes:</strong> @profile.Dislikes</p>
+                <p><strong>Qualification:</strong> @profile.Qualification</p>
+                <p><strong>Work Status:</strong> @profile.WorkStatus</p>
+                <p><strong>Organization:</strong> @profile.Organization</p>
+                <p><strong>Designation:</strong> @profile.Designation</p>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">
+                No profile found.
+                <a asp-controller="Profile" asp-action="Create">Create Profile</a>
+            </p>
+        }
+    </section>
+
+    @if (user != null)
+    {
+        <section class="account-card">
+            <h3>Account Details</h3>
+            <div class="account-info">
+                <p><strong>Email:</strong> @user.Email</p>
+                <p><strong>Password:</strong> @user.Password</p>
+                <p><strong>Mobile Number:</strong> @user.MobileNumber</p>
+            </div>
+        </section>
+    }
+
+    <!-- User Testimonials -->
+    <section class="testimonials-section">
+        <h2>My Testimonials</h2>
+        @if (Model.Any())
+        {
+            <table class="table table-bordered mt-3">
+                <thead>
+                    <tr>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model)
+                    {
+                        <tr>
+                            <td>@t.Message</td>
+                            <td>
+                                @if (t.IsApproved)
+                                {
+                                    <span class="badge bg-success">Approved</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning">Pending</span>
+                                }
+                            </td>
+                            <td>@t.SubmittedAt.ToString("dd MMM yyyy")</td>
+                            <td>
+                                <form asp-action="DeleteMyTestimonial" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@t.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">You haven’t submitted any testimonials yet.</p>
+        }
+    </section>
+</div>

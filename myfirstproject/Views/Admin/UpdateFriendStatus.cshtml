@@ -1,0 +1,134 @@
+﻿@model myfirstproject.Models.FriendModel
+
+@{
+    ViewData["Title"] = "UpdateFriendStatus";
+    Layout = "~/Views/Shared/AdminHeaderfooter.cshtml";
+}
+
+<style>
+    .main-content {
+        max-width: 500px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 128, 0.15);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #003366;
+    }
+
+    h1 {
+        color: #004080;
+        font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    h4 {
+        color: #0073e6;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label.control-label {
+        display: block;
+        font-weight: 600;
+        color: #004080;
+        margin-bottom: 6px;
+    }
+
+    input.form-control {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1.5px solid #0073e6;
+        border-radius: 6px;
+        font-size: 1rem;
+        color: #003366;
+        transition: border-color 0.3s ease;
+    }
+
+        input.form-control:focus {
+            outline: none;
+            border-color: #004080;
+            box-shadow: 0 0 6px rgba(0, 115, 230, 0.5);
+        }
+
+    .text-danger {
+        color: #cc0000;
+        font-size: 0.875rem;
+        margin-top: 4px;
+        display: block;
+    }
+
+    input.btn-primary {
+        background-color: #0073e6;
+        border: none;
+        padding: 10px 24px;
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 100%;
+    }
+
+        input.btn-primary:hover {
+            background-color: #004080;
+        }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 25px;
+        font-weight: 600;
+        color: #0073e6;
+        text-decoration: none;
+    }
+
+        .back-link:hover {
+            color: #004080;
+            text-decoration: underline;
+        }
+</style>
+
+<div class="main-content">
+    <h1>Friend Status</h1>
+    <h4>Friend Details</h4>
+    <hr />
+    <form asp-action="UpdateFriendStatus">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group">
+            <label asp-for="SenderEmail" class="control-label"></label>
+            <input asp-for="SenderEmail" class="form-control" />
+            <span asp-validation-for="SenderEmail" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ReceiverEmail" class="control-label"></label>
+            <input asp-for="ReceiverEmail" class="form-control" />
+            <span asp-validation-for="ReceiverEmail" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Status" class="control-label"></label>
+            <input asp-for="Status" class="form-control" />
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="SentAt" class="control-label"></label>
+            <input asp-for="SentAt" class="form-control" />
+            <span asp-validation-for="SentAt" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Save" class="btn btn-primary" />
+        </div>
+    </form>
+</div>

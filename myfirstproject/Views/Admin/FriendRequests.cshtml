@@ -1,0 +1,190 @@
+﻿@model List<myfirstproject.Models.FriendModel>
+
+@{
+    ViewData["Title"] = "Manage Friends";
+    Layout = "~/Views/Shared/AdminHeaderfooter.cshtml";
+}
+
+<style>
+    /* Centered container */
+    .dashboard-container {
+        max-width: 900px;
+        margin: 60px auto; /* Center vertically with top/bottom spacing */
+        padding: 40px 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 128, 0.15);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #003366;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        color: #004080;
+    }
+
+    .user-info {
+        font-size: 1.1rem;
+        color: #0073e6;
+        margin-bottom: 25px;
+    }
+
+        .user-info i {
+            margin-right: 8px;
+            color: #0059b3;
+        }
+
+    section.table-section h2 {
+        margin-bottom: 20px;
+        color: #004080;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 1rem;
+        box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    thead {
+        background-color: #0073e6;
+        color: white;
+    }
+
+    th, td {
+        padding: 14px 10px;
+        border-bottom: 1px solid #cce0ff;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    tbody tr:hover {
+        background-color: #cce0ff;
+    }
+
+    /* Buttons styling */
+    a.btn, button.btn {
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        margin: 0 4px 4px 4px;
+        text-decoration: none;
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    a.btn-sm, button.btn-sm {
+        font-size: 0.85rem;
+    }
+
+    a.btn-success, button.btn-success {
+        background-color: #28a745;
+    }
+
+        a.btn-success:hover, button.btn-success:hover {
+            background-color: #1e7e34;
+        }
+
+    a.btn-danger, button.btn-danger {
+        background-color: #dc3545;
+    }
+
+        a.btn-danger:hover, button.btn-danger:hover {
+            background-color: #a71d2a;
+        }
+
+    a.btn-outline-danger {
+        background-color: transparent;
+        color: #dc3545;
+        border: 1.5px solid #dc3545;
+    }
+
+        a.btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+
+    .text-center {
+        text-align: center;
+        color: #004080;
+        font-weight: 600;
+        padding: 20px 0;
+    }
+
+    form {
+        display: inline;
+        margin: 0 2px;
+    }
+</style>
+
+<div class="dashboard-container">
+
+    <section class="table-section">
+        <h2>All Friend Requests</h2>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Status</th>
+                    <th>Sent At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    int count = 1;
+                    foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@count</td>
+                            <td>@request.SenderEmail</td>
+                            <td>@request.ReceiverEmail</td>
+                            <td>@request.Status</td>
+                            <td>@request.SentAt.ToString("g")</td>
+                            <td>
+                                @if (request.Status == "Pending")
+                                {
+                                    <form method="post" asp-action="UpdateFriendStatus" asp-controller="Admin">
+                                        <input type="hidden" name="id" value="@request.Id" />
+                                        <input type="hidden" name="status" value="Accepted" />
+                                        <button type="submit" class="btn btn-success btn-sm">Accept</button>
+                                    </form>
+                                    <form method="post" asp-action="UpdateFriendStatus" asp-controller="Admin">
+                                        <input type="hidden" name="id" value="@request.Id" />
+                                        <input type="hidden" name="status" value="Rejected" />
+                                        <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                                    </form>
+                                }
+                                <a href="@Url.Action("DeleteFriendRequest", "Admin", new { id = request.Id })"
+                                   class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Delete this request?');">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                        count++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center">No friend requests found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</div>

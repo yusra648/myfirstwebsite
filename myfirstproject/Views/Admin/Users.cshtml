@@ -1,0 +1,121 @@
+﻿@model List<myfirstproject.Models.ProfileModel>
+
+@{
+    ViewData["Title"] = "Manage Profiles";
+    Layout = "~/Views/Shared/AdminHeaderfooter.cshtml";
+}
+
+<style>
+    /* Centered container */
+    .dashboard-container {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 40px 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 128, 0.15);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #003366;
+        text-align: center;
+    }
+
+    header h1 {
+        color: #004080;
+        margin-bottom: 10px;
+        font-size: 2rem;
+    }
+
+    .user-info {
+        color: #0073e6;
+        font-size: 1rem;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1rem;
+        box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    thead {
+        background-color: #0073e6;
+        color: white;
+    }
+
+    th, td {
+        padding: 14px 20px;
+        border-bottom: 1px solid #cce0ff;
+    }
+
+    tbody tr:hover {
+        background-color: #cce0ff;
+    }
+
+    a.action-link {
+        margin: 0 6px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: white;
+        transition: background-color 0.3s ease;
+        display: inline-block;
+    }
+
+    a.view {
+        background-color: #3399ff;
+    }
+
+        a.view:hover {
+            background-color: #007acc;
+        }
+
+    a.delete {
+        background-color: #ff4d4d;
+    }
+
+        a.delete:hover {
+            background-color: #cc0000;
+        }
+</style>
+
+<div class="dashboard-container">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Gender</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.Name</td>
+                        <td>@user.Email</td>
+                        <td>@user.Gender</td>
+                        <td>
+                            <a asp-action="UserDetails" asp-route-id="@user.Id" class="action-link view">View</a>
+                            <a asp-action="DeleteUser" asp-route-id="@user.Id" class="action-link delete" onclick="return confirm('Are you sure?')">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center">No users found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
